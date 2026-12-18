@@ -58,12 +58,20 @@ The plugin writes two label styles into the diagram and lets every label refer t
 
 ## Examples
 
-The folder [`example`](example) holds the same diagram twice, with pools, lanes, a group, a data object, a text annotation and a message flow. Open both to see the two sizes differ:
+The folder [`example`](example) holds the same diagram twice, with pools, lanes, a group, a data object, a text annotation and a message flow, each as a BPMN file and as an image drawn by bpmn-js 18.25.1, the version in Camunda Modeler 5.51.1, with the plugin:
 
 | File | Labels in shapes | Labels outside shapes |
 |---|---|---|
 | [`labels-in-shapes-18-outside-11.bpmn`](example/labels-in-shapes-18-outside-11.bpmn) | 18 px | 11 px |
 | [`labels-in-shapes-12-outside-16.bpmn`](example/labels-in-shapes-12-outside-16.bpmn) | 12 px | 16 px |
+
+Labels in shapes at 18 px, labels outside shapes at 11 px:
+
+![Example diagram with labels in shapes at 18 px and labels outside shapes at 11 px](example/labels-in-shapes-18-outside-11.png)
+
+Labels in shapes at 12 px, labels outside shapes at 16 px:
+
+![Example diagram with labels in shapes at 12 px and labels outside shapes at 16 px](example/labels-in-shapes-12-outside-16.png)
 
 ## Limits
 
