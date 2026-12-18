@@ -1,0 +1,19 @@
+{
+  "name": "camunda-modeler-label-style-fonts-plugin",
+  "version": "0.1.0",
+  "description": "Camunda Modeler plugin that sets the font size of BPMN labels and stores it in the diagram as BPMNLabelStyle",
+  "main": "index.js",
+  "license": "MIT",
+  "author": "paul0x7CF",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paul0x7CF/camunda-modeler-label-style-fonts-plugin.git"
+  },
+  "keywords": [
+    "camunda-modeler-plugin",
+    "bpmn-js",
+    "bpmn",
+    "label",
+    "font-size"
+  ]
+}

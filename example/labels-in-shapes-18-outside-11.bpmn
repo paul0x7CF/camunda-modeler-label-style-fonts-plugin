@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="defs" targetNamespace="http://example.org/test">
+  <bpmn:collaboration id="collab">
+    <bpmn:participant id="poolA" name="Pool with lanes" processRef="procA" />
+    <bpmn:participant id="poolB" name="Pool without lanes" processRef="procB" />
+    <bpmn:messageFlow id="msg" name="request sent" sourceRef="taskA" targetRef="taskB" />
+    <bpmn:group id="grp" categoryValueRef="cv1" />
+    <bpmn:textAnnotation id="note">
+      <bpmn:text>A note that is long enough to wrap over several lines</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="assoc" sourceRef="taskA" targetRef="note" />
+  </bpmn:collaboration>
+  <bpmn:category id="cat1">
+    <bpmn:categoryValue id="cv1" value="Grouped work" />
+  </bpmn:category>
+  <bpmn:process id="procA" isExecutable="false">
+    <bpmn:laneSet id="ls1">
+      <bpmn:lane id="laneTop" name="Top lane">
+        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>taskA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>boundary</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="laneBottom" name="Bottom lane">
+        <bpmn:flowNodeRef>gw</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>endYes</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>endNo</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:dataObjectReference id="dataRef" name="Data object with a long name" dataObjectRef="dataObj" />
+    <bpmn:dataObject id="dataObj" />
+    <bpmn:startEvent id="start" name="request received">
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="taskA" name="Check the request">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:boundaryEvent id="boundary" name="deadline passed" attachedToRef="taskA" />
+    <bpmn:exclusiveGateway id="gw" name="request complete?">
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>fYes</bpmn:outgoing>
+      <bpmn:outgoing>fNo</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="endYes" name="request accepted">
+      <bpmn:incoming>fYes</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="endNo" name="request rejected">
+      <bpmn:incoming>fNo</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="start" targetRef="taskA" />
+    <bpmn:sequenceFlow id="f2" sourceRef="taskA" targetRef="gw" />
+    <bpmn:sequenceFlow id="fYes" name="yes, everything there" sourceRef="gw" targetRef="endYes" />
+    <bpmn:sequenceFlow id="fNo" name="no" sourceRef="gw" targetRef="endNo" />
+  </bpmn:process>
+  <bpmn:process id="procB" isExecutable="false">
+    <bpmn:task id="taskB" name="Answer the request" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="dia">
+    <bpmndi:BPMNPlane id="plane" bpmnElement="collab">
+      <bpmndi:BPMNShape id="poolA_di" bpmnElement="poolA" isHorizontal="true">
+        <dc:Bounds x="100" y="80" width="760" height="360" />
+        <bpmndi:BPMNLabel labelStyle="ls_embedded" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="laneBottom_di" bpmnElement="laneBottom" isHorizontal="true">
+        <dc:Bounds x="130" y="260" width="730" height="180" />
+        <bpmndi:BPMNLabel labelStyle="ls_embedded" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="laneTop_di" bpmnElement="laneTop" isHorizontal="true">
+        <dc:Bounds x="130" y="80" width="730" height="180" />
+        <bpmndi:BPMNLabel labelStyle="ls_embedded" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dataRef_di" bpmnElement="dataRef">
+        <dc:Bounds x="742" y="135" width="36" height="50" />
+        <bpmndi:BPMNLabel labelStyle="ls_external">
+          <dc:Bounds x="719.5" y="192" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_di" bpmnElement="start">
+        <dc:Bounds x="182" y="142" width="36" height="36" />
+        <bpmndi:BPMNLabel labelStyle="ls_external">
+          <dc:Bounds x="178" y="185" width="44" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="taskA_di" bpmnElement="taskA">
+        <dc:Bounds x="280" y="120" width="140" height="80" />
+        <bpmndi:BPMNLabel labelStyle="ls_embedded" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw_di" bpmnElement="gw" isMarkerVisible="true">
+        <dc:Bounds x="435" y="325" width="50" height="50" />
+        <bpmndi:BPMNLabel labelStyle="ls_external">
+          <dc:Bounds x="434" y="382" width="53" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="endYes_di" bpmnElement="endYes">
+        <dc:Bounds x="642" y="292" width="36" height="36" />
+        <bpmndi:BPMNLabel labelStyle="ls_external">
+          <dc:Bounds x="617" y="335" width="87" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="endNo_di" bpmnElement="endNo">
+        <dc:Bounds x="642" y="364" width="36" height="36" />
+        <bpmndi:BPMNLabel labelStyle="ls_external">
+          <dc:Bounds x="620" y="407" width="81" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="boundary_di" bpmnElement="boundary">
+        <dc:Bounds x="372" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel labelStyle="ls_external">
+          <dc:Bounds x="349" y="225" width="83" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="218" y="160" />
+        <di:waypoint x="280" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="420" y="160" />
+        <di:waypoint x="460" y="160" />
+        <di:waypoint x="460" y="325" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fYes_di" bpmnElement="fYes">
+        <di:waypoint x="460" y="325" />
+        <di:waypoint x="460" y="310" />
+        <di:waypoint x="642" y="310" />
+        <bpmndi:BPMNLabel labelStyle="ls_external">
+          <dc:Bounds x="521" y="282" width="76" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="fNo_di" bpmnElement="fNo">
+        <di:waypoint x="485" y="350" />
+        <di:waypoint x="560" y="350" />
+        <di:waypoint x="560" y="382" />
+        <di:waypoint x="642" y="382" />
+        <bpmndi:BPMNLabel labelStyle="ls_external">
+          <dc:Bounds x="566" y="365" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="poolB_di" bpmnElement="poolB" isHorizontal="true">
+        <dc:Bounds x="100" y="500" width="760" height="170" />
+        <bpmndi:BPMNLabel labelStyle="ls_embedded" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="taskB_di" bpmnElement="taskB">
+        <dc:Bounds x="280" y="545" width="140" height="80" />
+        <bpmndi:BPMNLabel labelStyle="ls_embedded" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="grp_di" bpmnElement="grp">
+        <dc:Bounds x="260" y="84" width="190" height="140" />
+        <bpmndi:BPMNLabel labelStyle="ls_external">
+          <dc:Bounds x="319" y="88" width="72" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="note_di" bpmnElement="note">
+        <dc:Bounds x="900" y="100" width="120" height="122" />
+        <bpmndi:BPMNLabel labelStyle="ls_embedded" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="msg_di" bpmnElement="msg">
+        <di:waypoint x="300" y="200" />
+        <di:waypoint x="300" y="545" />
+        <bpmndi:BPMNLabel labelStyle="ls_external">
+          <dc:Bounds x="307" y="455" width="63" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="assoc_di" bpmnElement="assoc">
+        <di:waypoint x="420" y="140" />
+        <di:waypoint x="900" y="130" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+    <bpmndi:BPMNLabelStyle id="ls_embedded">
+      <dc:Font name="Arial" size="18" />
+    </bpmndi:BPMNLabelStyle>
+    <bpmndi:BPMNLabelStyle id="ls_external">
+      <dc:Font name="Arial" size="11" />
+    </bpmndi:BPMNLabelStyle>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
